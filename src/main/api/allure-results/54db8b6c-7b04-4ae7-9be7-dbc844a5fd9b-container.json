@@ -1,0 +1,1 @@
+{"uuid": "f0fc77d0-62c7-4726-8d48-56a23b3def1a", "children": ["5263631b-a31b-4410-bd55-6c7d5e0dca19"], "befores": [{"name": "created_obj", "status": "passed", "start": 1779983190373, "stop": 1779983190373}], "afters": [{"name": "created_obj::0", "status": "passed", "start": 1779983191142, "stop": 1779983191142}], "start": 1779983190373, "stop": 1779983191142}
