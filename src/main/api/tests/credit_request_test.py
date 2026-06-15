@@ -14,9 +14,12 @@ class TestCreditRequest:
         user_data = user_with_account(role="ROLE_CREDIT_SECRET")
         request = CreditRequest(accountId=user_data.account_id, amount=5000, termMonths=12)
         response = api_manager.user_steps.credit(request, user_data.user)
+
         assert response.amount == request.amount, "Сумма кредита в ответе не совпадает"
         assert response.balance == request.amount, "Баланс счета не соответствует сумме кредита"
+
         credit_from_db = Credit.get_credit_by_id(db_session, response.creditId)
+
         assert credit_from_db.id == response.creditId, "Созданного кредита нет в БД"
 
     def test_one_credit_per_account_request(self, api_manager,

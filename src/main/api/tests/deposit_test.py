@@ -14,9 +14,11 @@ class TestDeposit:
         user_data = user_with_account()
         deposit = DepositRequest(accountId=user_data.account_id, amount=5121)
         response = api_manager.user_steps.deposit(deposit, user_data.user)
+
         assert response.balance == deposit.amount, "Баланс после пополнения не соответствует сумме депозита"
 
         balance_of_account_from_db = Account.get_account_by_id(db_session, user_data.account_id)
+
         assert balance_of_account_from_db.id == deposit.accountId, "В БД неверно записан id аккаунта"
 
     @pytest.mark.parametrize(

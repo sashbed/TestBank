@@ -17,8 +17,11 @@ class TestCreditRepay:
                                                   creditId=credit_data.credit.creditId,
                                                   amount=credit_data.credit.amount)
         response = api_manager.user_steps.credit_repay(credit_repay_request, credit_data.user)
+
         assert response.amountDeposited == credit_repay_request.amount, "Внесенная сумма при погашении кредита не соответствует запрошенной"
+
         credit_from_db = Credit.get_credit_by_id(db_session, credit_repay_request.creditId)
+
         assert credit_from_db.amount == credit_repay_request.amount, "В БД указана неверная сумма погашения"
         assert credit_from_db.balance == 0, "В БД поле суммы кредита не очищено"
 
@@ -31,4 +34,5 @@ class TestCreditRepay:
                                                   creditId=credit_data.credit.creditId, amount=amount)
         api_manager.user_steps.credit_repay_invalid(credit_repay_request, credit_data.user)
         credit_from_db = Credit.get_credit_by_id(db_session, credit_repay_request.creditId)
+
         assert credit_from_db.balance != 0, "Кредит погашен, ошибка"
